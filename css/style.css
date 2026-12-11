@@ -1,0 +1,312 @@
+/* ===== Maison Vanille — feuille de style commune (noir et jaune) ===== */
+:root {
+  --creme: #f8f8f5;
+  --beige: #efefe8;
+  --beige-photo: #e2e2da;
+  --blanc: #ffffff;
+  --brun: #111111;
+  --texte: #3d3d3d;
+  --accent: #ffd60a;
+  --bordure: #e2e2da;
+  --police-titre: "Fraunces", Georgia, "Times New Roman", serif;
+  --police-texte: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+.entete {
+  background: var(--creme);
+  border-bottom: 1px solid var(--bordure);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--police-texte);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--texte);
+  background: var(--creme);
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  color: var(--brun);
+  line-height: 1.15;
+}
+h1 { font-size: 2.6rem; font-weight: 700; }
+h2 { font-size: 1.7rem; font-weight: 700; margin-bottom: 8px; }
+h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+
+.conteneur {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section { padding: 64px 0; }
+
+/* ===== En-tête / navigation ===== */
+.entete {
+  background: var(--creme);
+  border-bottom: 1px solid var(--bordure);
+}
+.entete .conteneur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.logo {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--brun);
+}
+.menu { display: flex; gap: 24px; list-style: none; }
+.menu a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--brun);
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+.menu a:hover,
+.menu a.actif { color: var(--brun); border-bottom-color: var(--accent); }
+
+/* ===== Bandeau de titre des pages ===== */
+.bandeau {
+  background: var(--beige);
+  padding: 56px 0 52px;
+}
+.bandeau p { margin-top: 10px; }
+
+/* ===== Boutons ===== */
+.boutons { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+.btn {
+  display: inline-block;
+  font-family: var(--police-texte);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: #111111;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover { background: #ffe44d; border-color: #ffe44d; }
+.btn-contour {
+  background: transparent;
+  border-color: var(--brun);
+  color: var(--brun);
+}
+.btn-contour:hover { background: var(--brun); border-color: var(--brun); color: var(--accent); }
+
+/* ===== Emplacements photo =====
+   Pour ajouter une photo : remplacer le texte du <div class="photo">
+   par <img src="..." alt="...">  */
+.photo {
+  background: var(--beige-photo);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--texte);
+  overflow: hidden;
+  padding: 8px;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 16px);
+  max-width: none;
+}
+
+/* ===== Cartes ===== */
+.carte-bloc {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 22px 24px;
+}
+.carte-bloc p { font-size: 0.9rem; }
+
+/* ===== Accueil : hero ===== */
+.hero { background: var(--beige); padding: 40px 0; }
+.hero .conteneur {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.surtitre {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brun);
+  background: var(--accent);
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.hero h1 { font-size: 2.8rem; margin-bottom: 16px; }
+.hero p.intro { max-width: 380px; }
+.hero .photo { height: 340px; }
+
+/* ===== Accueil : histoire ===== */
+.histoire { background: var(--creme); }
+.histoire .texte { max-width: 520px; margin-bottom: 32px; }
+.valeurs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+/* ===== Tableau de la carte (accueil) ===== */
+.carte-section { background: var(--blanc); }
+.carte-section .legende { margin-bottom: 24px; font-size: 0.9rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+thead th {
+  background: var(--beige);
+  color: var(--brun);
+  text-align: left;
+  font-size: 0.8rem;
+  padding: 12px 16px;
+}
+tbody td { padding: 14px 16px; border-bottom: 1px solid var(--bordure); }
+tbody td:first-child { font-weight: 600; color: var(--brun); }
+th:last-child, td:last-child { text-align: right; white-space: nowrap; }
+
+/* ===== Accueil : galerie ===== */
+.galerie-accueil { background: var(--creme); }
+.galerie-accueil h2 { margin-bottom: 24px; }
+.grille-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.grille-4 .photo { aspect-ratio: 1 / 1; }
+
+/* ===== Accueil : contact ===== */
+.contact-accueil { background: var(--beige); }
+.contact-accueil .conteneur {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.contact-accueil p { font-size: 0.9rem; }
+.contact-accueil h3 { margin-top: 24px; }
+
+/* ===== Formulaire ===== */
+form label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--brun);
+  margin: 14px 0 6px;
+}
+form label:first-child { margin-top: 0; }
+form input,
+form textarea {
+  width: 100%;
+  font-family: var(--police-texte);
+  font-size: 0.9rem;
+  padding: 11px 14px;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  background: var(--blanc);
+  color: var(--brun);
+}
+form input::placeholder,
+form textarea::placeholder { color: #8a8a85; }
+form input:focus,
+form textarea:focus { outline: 2px solid var(--brun); outline-offset: 1px; }
+form textarea { height: 110px; resize: vertical; }
+form .btn { margin-top: 16px; }
+
+/* ===== Page carte ===== */
+.page-fond { padding: 48px 0 64px; }
+.grille-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.liste-prix { list-style: none; }
+.liste-prix li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--bordure);
+}
+.liste-prix li:last-child { border-bottom: none; }
+.liste-prix strong { color: var(--brun); white-space: nowrap; }
+
+.commande {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 48px;
+}
+.commande .photo { height: 240px; }
+.commande p { margin-bottom: 8px; }
+
+/* ===== Page galerie ===== */
+.grille-galerie {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+.grille-galerie .photo { height: 220px; }
+.grille-galerie .haut { height: 300px; }
+
+/* ===== Page contact ===== */
+.contact-page {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.colonne-info { display: flex; flex-direction: column; gap: 16px; }
+.colonne-info .photo { height: 160px; }
+
+/* ===== Pied de page ===== */
+.pied {
+  background: var(--brun);
+  color: #f8f8f5;
+  font-size: 0.85rem;
+  padding: 22px 0;
+}
+.pied .conteneur {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ===== Adaptation mobile ===== */
+@media (max-width: 800px) {
+  h1, .hero h1 { font-size: 2.1rem; }
+  .hero .conteneur,
+  .contact-accueil .conteneur,
+  .commande,
+  .contact-page { grid-template-columns: 1fr; }
+  .valeurs,
+  .grille-3 { grid-template-columns: 1fr; }
+  .grille-4,
+  .grille-galerie { grid-template-columns: repeat(2, 1fr); }
+  .hero .photo { height: 240px; }
+  .menu { gap: 14px; }
+  section { padding: 48px 0; }
+}
+
+#photopricipal {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+}
